@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Marks Tracker</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f0f4f8;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            color: #2457a7;
+            text-align: center;
+        }
+
+        input {
+            width: 95%;
+            padding: 12px;
+            margin: 8px 0;
+        }
+
+        button {
+            padding: 12px;
+            background: #2457a7;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Student Marks Tracker</h1>
+
+    <input id="name" placeholder="Student Name">
+    <input id="math" type="number" placeholder="Math Marks">
+    <input id="science" type="number" placeholder="Science Marks">
+    <input id="computer" type="number" placeholder="Computer Marks">
+
+    <button onclick="addStudent()">Add Student</button>
+
+    <h2>Student Records</h2>
+    <div id="records"></div>
+</div>
+
+<script>
+    let students = [];
+
+    function addStudent() {
+        let name = document.getElementById("name").value;
+        let math = document.getElementById("math").value;
+        let science = document.getElementById("science").value;
+        let computer = document.getElementById("computer").value;
+
+        if (!name || math === "" || science === "" || computer === "") {
+            alert("Please enter all details");
+            return;
+        }
+
+        let marks = [Number(math), Number(science), Number(computer)];
+
+        if (marks.some(m => m < 0 || m > 100)) {
+            alert("Marks must be between 0 and 100");
+            return;
+        }
+
+        let total = marks.reduce((a, b) => a + b, 0);
+        let percentage = (total / 300 * 100).toFixed(2);
+
+        students.push({
+            name: name,
+            total: total,
+            percentage: percentage
+        });
+
+        document.getElementById("records").innerHTML =
+            students.map(s =>
+                `<p>${s.name} - Total: ${s.total}/300
+                - Percentage: ${s.percentage}%</p>`
+            ).join("");
+
+        document.querySelectorAll("input").forEach(i => i.value = "");
+    }
+</script>
+
+</body>
+</html>
